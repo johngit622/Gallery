@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Gallery</title>
+    <style>
+      /* Variables for light and dark theme */
+      :root {
+        --bg-color: #f0f0f0;
+        --card-bg: #fff;
+        --text-color: #333;
+        --accent-color: #ff6f61;
+      }
+      [data-theme="dark"] {
+        --bg-color: #1e1e1e;
+        --card-bg: #2c2c2c;
+        --text-color: #eee;
+        --accent-color: #ff6f61;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        background: var(--accent-color);
+        color: #fff;
+        border: none;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .gallery {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        padding: 5rem 1rem;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 250px;
+        text-align: center;
+        overflow: hidden;
+        cursor: pointer;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: fadeIn 0.6s forwards;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .card h3 {
+        margin: 1rem 0 0.5rem;
+      }
+
+      .card p {
+        margin: 0 1rem 1rem;
+        font-size: 0.9rem;
+        color: var(--text-color);
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
+
+    <div class="gallery">
+      <div class="card" style="animation-delay: 0.1s">
+        <img
+          src="https://via.placeholder.com/250x200?text=Product+1"
+          alt="Product 1"
+        />
+        <h3>Product 1</h3>
+        <p>High-quality product for your daily needs.</p>
+      </div>
+      <div class="card" style="animation-delay: 0.3s">
+        <img
+          src="https://via.placeholder.com/250x200?text=Product+2"
+          alt="Product 2"
+        />
+        <h3>Product 2</h3>
+        <p>Stylish and durable for long-term use.</p>
+      </div>
+      <div class="card" style="animation-delay: 0.5s">
+        <img
+          src="https://via.placeholder.com/250x200?text=Product+3"
+          alt="Product 3"
+        />
+        <h3>Product 3</h3>
+        <p>Modern design that fits any lifestyle.</p>
+      </div>
+    </div>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = body.getAttribute("data-theme");
+        body.setAttribute(
+          "data-theme",
+          currentTheme === "light" ? "dark" : "light"
+        );
+      });
+    </script>
+  </body>
+</html>
